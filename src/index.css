@@ -282,3 +282,427 @@ dialog.search-dialog::backdrop {
   border-color: #0066ff;
   box-shadow: 0 10px 30px -10px rgba(0, 102, 255, 0.25);
 }
+
+/* ==========================================================================
+   Cinematic Hero Motion & Visual Effects (YAGUARETÉ Lang)
+   ========================================================================== */
+:root {
+  --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+}
+
+/* Fallback static cinematic gradient when WebGL is unavailable or loading */
+.hero-cinematic {
+  background:
+    radial-gradient(ellipse 68% 58% at 74% 42%, rgba(0, 102, 255, 0.28) 0%, transparent 62%),
+    radial-gradient(ellipse 52% 48% at 82% 24%, rgba(0, 212, 255, 0.18) 0%, transparent 56%),
+    linear-gradient(180deg, #040710 0%, #071022 65%, #060914 100%);
+}
+
+/* Subtle architectural grid faded around focal points */
+.hero-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 72% at 64% 44%, #000 18%, transparent 78%);
+}
+
+/* Code stage metallic border & travelling top beam */
+.hero-code-shell {
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.42) 0%,
+    rgba(0, 102, 255, 0.2) 38%,
+    rgba(30, 41, 59, 0.7) 100%
+  );
+  overflow: hidden;
+}
+
+.hero-code-shell pre {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.28) transparent;
+}
+
+.hero-edge-beam {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 46%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 212, 255, 0.95) 50%,
+    transparent 100%
+  );
+  opacity: 0.75;
+  transform: translateX(-120%);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-beam-sweep 5.6s var(--m-ease) infinite;
+  }
+}
+
+.hero-cinematic[data-bg-paused="true"] .hero-edge-beam {
+  animation-play-state: paused;
+}
+
+/* Masked line-by-line headline reveal (opt-in to motion; static by default) */
+.hero-line-mask {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.hero-line {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-line-rise 720ms var(--m-ease-enter) both;
+  }
+}
+
+.hero-line-1 {
+  @media (prefers-reduced-motion: no-preference) {
+    animation-delay: 60ms;
+  }
+}
+
+.hero-line-2 {
+  @media (prefers-reduced-motion: no-preference) {
+    animation-delay: 140ms;
+  }
+}
+
+.hero-enter-badge {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-fade-up 520ms var(--m-ease-enter) 40ms both;
+  }
+}
+
+.hero-enter-lead {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-fade-up 540ms var(--m-ease-enter) 260ms both;
+  }
+}
+
+.hero-enter-actions {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-fade-up 540ms var(--m-ease-enter) 340ms both;
+  }
+}
+
+/* Hero window settles subtly as a single solid block (never starts hidden) */
+.hero-window-settle {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-window-settle 900ms var(--m-ease-enter) 80ms both;
+  }
+}
+
+/* Crisp swap when switching code examples 1..5 */
+.hero-code-swap {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-code-swap 200ms var(--m-ease) both;
+  }
+}
+
+/* Tactile buttons: hover lifts 2px, active presses 1px & scales 0.985 */
+.yag-btn-primary {
+  background: linear-gradient(135deg, #0055ff 0%, #00a8ff 100%);
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  box-shadow:
+    0 12px 30px -10px rgba(0, 118, 255, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition:
+    background var(--m-out) var(--m-ease),
+    border-color var(--m-out) var(--m-ease),
+    box-shadow var(--m-out) var(--m-ease);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      transform var(--m-out) var(--m-ease),
+      background var(--m-out) var(--m-ease),
+      border-color var(--m-out) var(--m-ease),
+      box-shadow var(--m-out) var(--m-ease);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .yag-btn-primary:hover {
+    background: linear-gradient(135deg, #1a66ff 0%, #22c1ff 100%);
+    border-color: rgba(186, 230, 253, 0.55);
+    box-shadow:
+      0 18px 36px -12px rgba(0, 168, 255, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateY(-2px);
+      transition-duration: var(--m-in);
+    }
+  }
+}
+
+.yag-btn-primary:active {
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(1px) scale(0.985);
+    transition-duration: var(--m-press);
+  }
+}
+
+.yag-btn-secondary {
+  background-color: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  transition:
+    background-color var(--m-out) var(--m-ease),
+    border-color var(--m-out) var(--m-ease),
+    color var(--m-out) var(--m-ease);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      transform var(--m-out) var(--m-ease),
+      background-color var(--m-out) var(--m-ease),
+      border-color var(--m-out) var(--m-ease),
+      color var(--m-out) var(--m-ease);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .yag-btn-secondary:hover {
+    background-color: rgba(30, 41, 59, 0.92);
+    border-color: rgba(56, 189, 248, 0.45);
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateY(-1px);
+      transition-duration: var(--m-in);
+    }
+  }
+}
+
+.yag-btn-secondary:active {
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(1px) scale(0.985);
+    transition-duration: var(--m-press);
+  }
+}
+
+.yag-btn-run {
+  transition:
+    background-color var(--m-out) var(--m-ease),
+    border-color var(--m-out) var(--m-ease),
+    color var(--m-out) var(--m-ease);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      transform var(--m-out) var(--m-ease),
+      background-color var(--m-out) var(--m-ease),
+      border-color var(--m-out) var(--m-ease),
+      color var(--m-out) var(--m-ease);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .yag-btn-run:hover {
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateY(-1px);
+      transition-duration: var(--m-in);
+    }
+  }
+}
+
+.yag-btn-run:active {
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(1px) scale(0.985);
+    transition-duration: var(--m-press);
+  }
+}
+
+/* Arrow nudge 3px on fine-pointer hover */
+.yag-arrow {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform var(--m-out) var(--m-ease), color var(--m-out) var(--m-ease);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .yag-arrow,
+  .yag-link:hover .yag-arrow {
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateX(3px);
+      transition-duration: var(--m-in);
+    }
+  }
+}
+
+@keyframes hero-line-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-window-settle {
+  from {
+    transform: scale(0.98) translateY(8px);
+  }
+  to {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes hero-code-swap {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-beam-sweep {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateX(240%);
+    opacity: 0.85;
+  }
+  62%,
+  100% {
+    transform: translateX(240%);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Spotlight Cards, Pulsing Pipeline & Cinematic Closing Band
+   ========================================================================== */
+.yag-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition:
+    border-color var(--m-out) var(--m-ease),
+    box-shadow var(--m-out) var(--m-ease);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      transform var(--m-out) var(--m-ease),
+      border-color var(--m-out) var(--m-ease),
+      box-shadow var(--m-out) var(--m-ease);
+  }
+}
+
+.yag-spotlight-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    rgba(var(--spot-rgb, 0, 212, 255), 0.14),
+    transparent 65%
+  );
+  transition: opacity 220ms var(--m-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .yag-spotlight-card:hover {
+    border-color: rgba(var(--spot-rgb, 0, 212, 255), 0.48);
+    box-shadow: 0 18px 36px -18px rgba(var(--spot-rgb, 0, 102, 255), 0.32);
+    transition-duration: var(--m-in);
+  }
+
+  .yag-spotlight-card.yag-spotlight-lift:hover {
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateY(-2px);
+    }
+  }
+
+  .yag-spotlight-card:hover .yag-spotlight-glow {
+    opacity: 1;
+  }
+}
+
+/* Pulsing SVG signal paths in ArchitecturePipeline */
+.yag-pulse-path {
+  stroke-dasharray: 46 280;
+  stroke-dashoffset: 326;
+  opacity: 0;
+
+  @media (prefers-reduced-motion: no-preference) {
+    opacity: 1;
+    animation: yag-signal-flow 3.2s linear infinite;
+  }
+}
+
+.yag-pulse-in {
+  @media (prefers-reduced-motion: no-preference) {
+    animation-delay: 0s;
+  }
+}
+
+.yag-pulse-out-1 {
+  @media (prefers-reduced-motion: no-preference) {
+    animation-delay: 0.75s;
+  }
+}
+
+.yag-pulse-out-2 {
+  @media (prefers-reduced-motion: no-preference) {
+    animation-delay: 1.05s;
+  }
+}
+
+.yag-pulse-out-3 {
+  @media (prefers-reduced-motion: no-preference) {
+    animation-delay: 1.35s;
+  }
+}
+
+[data-pipeline-paused="true"] .yag-pulse-path {
+  animation-play-state: paused;
+}
+
+@keyframes yag-signal-flow {
+  0% {
+    stroke-dashoffset: 326;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+/* Closing cinematic band */
+.yag-cta-band {
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 0%, rgba(0, 102, 255, 0.24) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 50% at 80% 100%, rgba(0, 212, 255, 0.14) 0%, transparent 60%),
+    linear-gradient(180deg, #050914 0%, #040710 100%);
+}
