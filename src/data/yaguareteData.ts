@@ -55,7 +55,7 @@ export interface ChecksumEntry {
   url: string;
 }
 
-export const YAGUARETE_VERSION = '0.2.1';
+export const YAGUARETE_VERSION = '0.3.0';
 export const GITHUB_REPO_URL = 'https://github.com/caidevOficial/Yaguarete_Lang';
 export const GITHUB_RELEASES_URL = 'https://github.com/caidevOficial/Yaguarete_Lang/releases';
 export const GITHUB_LATEST_RELEASE_URL = 'https://github.com/caidevOficial/Yaguarete_Lang/releases/latest';
@@ -64,64 +64,64 @@ export const DOWNLOAD_ASSETS = {
   windowsInstaller: {
     name: 'Instalador_Yaguarete.exe',
     label: 'Instalador Gráfico Todo-en-Uno (Windows x64)',
-    version: '0.2.1',
-    size: '7.92 MB',
+    version: '0.3.0',
+    size: '7.34 MB',
     url: `${GITHUB_RELEASES_URL}/latest/download/Instalador_Yaguarete.exe`,
     fallbackUrl: GITHUB_LATEST_RELEASE_URL,
     description:
-      'Instala automáticamente el binario nativo yaguarete.exe (con Bytecode VM y semántica NULO por defecto v0.2.1), configura el PATH del usuario, asocia iconos .yaguarete en Windows y registra la extensión oficial en VS Code y Antigravity IDE.',
+      'Instala automáticamente el binario nativo yaguarete.exe (Bytecode VM + modo educativo --eco + streaming O(1) en archivos), configura el PATH del usuario, asocia iconos .yaguarete en Windows y registra la extensión oficial en VS Code y Antigravity IDE.',
     silentCommand: '.\\Instalador_Yaguarete.exe --silent',
   },
   windowsBinary: {
     name: 'yaguarete.exe',
     label: 'Binario CLI Autónomo (Windows PE x64)',
-    version: '0.2.1',
-    size: '2.75 MB',
+    version: '0.3.0',
+    size: '2.79 MB',
     url: `${GITHUB_RELEASES_URL}/latest/download/yaguarete.exe`,
     fallbackUrl: GITHUB_LATEST_RELEASE_URL,
-    description: 'Ejecutable nativo compilado en Rust con Máquina Virtual Bytecode sin dependencias externas ni runtime.',
+    description: 'Ejecutable nativo compilado en Rust con Máquina Virtual Bytecode y perfilador Green Software (--eco) sin dependencias externas.',
   },
   linuxBinary: {
     name: 'yaguarete',
     label: 'Binario ELF Nativo (Linux x64)',
-    version: '0.2.1',
-    size: '2.90 MB',
+    version: '0.3.0',
+    size: '2.93 MB',
     url: `${GITHUB_RELEASES_URL}/latest/download/yaguarete`,
     fallbackUrl: GITHUB_LATEST_RELEASE_URL,
-    description: 'Binario ELF autónomo de alta velocidad para GNU/Linux (yaguarete run, yaguarete repl, --engine vm|ast).',
+    description: 'Binario ELF autónomo de alta velocidad para GNU/Linux (yaguarete run, yaguarete repl, --engine vm|ast, --eco).',
   },
   linuxDeb: {
-    name: 'yaguarete_0.2.1_amd64.deb',
+    name: 'yaguarete_0.3.0_amd64.deb',
     label: 'Paquete Nativo Debian / Ubuntu (.deb)',
-    version: '0.2.1',
-    size: '3.33 MB',
-    url: `${GITHUB_RELEASES_URL}/latest/download/yaguarete_0.2.1_amd64.deb`,
+    version: '0.3.0',
+    size: '2.08 MB',
+    url: `${GITHUB_RELEASES_URL}/latest/download/yaguarete_0.3.0_amd64.deb`,
     fallbackUrl: GITHUB_LATEST_RELEASE_URL,
     description:
-      'Para Ubuntu, Debian, Linux Mint, Pop!_OS y Kali Linux. Instala /usr/bin/yaguarete, registra el tipo MIME application/x-yaguarete e iconos del sistema.',
-    installCommand: 'sudo apt install ./yaguarete_0.2.1_amd64.deb',
+      'Para Ubuntu, Debian, Linux Mint, Pop!_OS y Kali Linux. Instala /usr/bin/yaguarete, registra el tipo MIME application/x-yaguarete e iconos optimizados del sistema.',
+    installCommand: 'sudo apt install ./yaguarete_0.3.0_amd64.deb',
   },
   linuxTar: {
-    name: 'yaguarete-0.2.1-linux-x86_64.tar.gz',
+    name: 'yaguarete-0.3.0-linux-x86_64.tar.gz',
     label: 'Tarball Portable Universal Linux (.tar.gz)',
-    version: '0.2.1',
-    size: '3.59 MB',
-    url: `${GITHUB_RELEASES_URL}/latest/download/yaguarete-0.2.1-linux-x86_64.tar.gz`,
+    version: '0.3.0',
+    size: '2.34 MB',
+    url: `${GITHUB_RELEASES_URL}/latest/download/yaguarete-0.3.0-linux-x86_64.tar.gz`,
     fallbackUrl: GITHUB_LATEST_RELEASE_URL,
     description:
       'Compatible con cualquier distribución (Arch, Fedora, openSUSE, Alpine). Incluye script install.sh para usuario (~/.local/bin) o global.',
-    installCommand: 'tar -xzf yaguarete-0.2.1-linux-x86_64.tar.gz && cd yaguarete-0.2.1-linux-x86_64 && ./install.sh',
+    installCommand: 'tar -xzf yaguarete-0.3.0-linux-x86_64.tar.gz && cd yaguarete-0.3.0-linux-x86_64 && ./install.sh',
   },
   vscodeExtension: {
-    name: 'yaguarete-language-support-0.2.1.vsix',
+    name: 'yaguarete-language-support-0.3.0.vsix',
     label: 'Extensión Oficial VS Code / Antigravity / Cursor (.vsix)',
-    version: '0.2.1',
-    size: '~781 KB',
-    url: `${GITHUB_RELEASES_URL}/latest/download/yaguarete-language-support-0.2.1.vsix`,
+    version: '0.3.0',
+    size: '~139 KB',
+    url: `${GITHUB_RELEASES_URL}/latest/download/yaguarete-language-support-0.3.0.vsix`,
     fallbackUrl: GITHUB_LATEST_RELEASE_URL,
     description:
-      'Tema de iconos "Jaguar Gamer", gramática TextMate ampliada, SignatureHelp completo para built-ins, IntelliSense prioritario, diagnósticos LSP en <0.2 ms y depurador DAP.',
-    installCommand: 'code --install-extension yaguarete-language-support-0.2.1.vsix --force',
+      'Tema de iconos "Jaguar Gamer" (SVG 99% más liviano), ejecución LSP directa sin cmd.exe, cancelación de chequeos obsoletos, SignatureHelp completo, IntelliSense prioritario y depurador DAP.',
+    installCommand: 'code --install-extension yaguarete-language-support-0.3.0.vsix --force',
   },
 };
 
@@ -129,43 +129,43 @@ export const RELEASE_CHECKSUMS: ChecksumEntry[] = [
   {
     file: 'Instalador_Yaguarete.exe',
     platform: 'Windows x64',
-    size: '7.92 MB',
-    sha256: '7aec4b64154906beb5420e96d9e4dda374500ef07c4f332f5364fb482eba9368',
+    size: '7.34 MB',
+    sha256: '8f3393f7cd31c59bd724cfd0490cc24b71486dcd511f7bb8727ebcc6c03ca671',
     url: DOWNLOAD_ASSETS.windowsInstaller.url,
   },
   {
     file: 'yaguarete.exe',
     platform: 'Windows x64 (CLI)',
-    size: '2.75 MB',
-    sha256: 'b0cd018e355b95a50fb73f521345a0ecdc4b0a7b251ce2d581cd84e8f2c2e84b',
+    size: '2.79 MB',
+    sha256: '14a8cef71b475bf15bb3a1912f12090c6a0b04201969bd53e6fe36d39b1bb56c',
     url: DOWNLOAD_ASSETS.windowsBinary.url,
   },
   {
     file: 'yaguarete',
     platform: 'Linux x64 (ELF)',
-    size: '2.90 MB',
-    sha256: '13489c622e662b5e16627c71895b1c326327427df8178b3d7ca4c5bc8e294740',
+    size: '2.93 MB',
+    sha256: 'a9093cf7d8c62f47aeb96f73fbe12fe09ba7b8ef134007e20e88746f75dd093b',
     url: DOWNLOAD_ASSETS.linuxBinary.url,
   },
   {
-    file: 'yaguarete_0.2.1_amd64.deb',
+    file: 'yaguarete_0.3.0_amd64.deb',
     platform: 'Debian / Ubuntu',
-    size: '3.33 MB',
-    sha256: '280ad29e42dd8930842d13d529ed108234aa8e4616496a16a41333ac86710f75',
+    size: '2.08 MB',
+    sha256: '0294b1ad82ff9af7b403f69e1174643bedba1b756c8187d1eab743037c5a636e',
     url: DOWNLOAD_ASSETS.linuxDeb.url,
   },
   {
-    file: 'yaguarete-0.2.1-linux-x86_64.tar.gz',
+    file: 'yaguarete-0.3.0-linux-x86_64.tar.gz',
     platform: 'Linux Universal',
-    size: '3.59 MB',
-    sha256: '1b49c0fe3fc10bd6c187b85d22e01a442139fac0df3a9c18565d0fef56e9e35d',
+    size: '2.34 MB',
+    sha256: '624617ccf0f8723877f4906d71578df3008aa3d9726145b66a5fa57ebe3b846d',
     url: DOWNLOAD_ASSETS.linuxTar.url,
   },
   {
-    file: 'yaguarete-language-support-0.2.1.vsix',
+    file: 'yaguarete-language-support-0.3.0.vsix',
     platform: 'VS Code / Cursor / Antigravity',
-    size: '0.76 MB',
-    sha256: '8032a2ecb42da016eff0b63f62d23cb3e6c99b355b62438a505257b16346324e',
+    size: '0.14 MB',
+    sha256: '83319836d3b9ba0eedf64d0c7d70776b7e5f47b4f864fe4e8f3d70c9884caa97',
     url: DOWNLOAD_ASSETS.vscodeExtension.url,
   },
 ];
@@ -669,17 +669,24 @@ export const BUILTINS_TABLE: BuiltinEntry[] = [
 
 export const CLI_COMMANDS = [
   {
-    cmd: 'yaguarete run <archivo.yaguarete> [--engine <vm|ast>]',
-    badge: 'Bytecode VM + AST',
+    cmd: 'yaguarete run <archivo.yaguarete> [--engine <vm|ast>] [--eco]',
+    badge: 'Bytecode VM + ECO',
     description:
-      'Ejecuta el programa sobre el motor nativo en Rust (<1 ms de arranque). Por defecto usa --engine vm (Máquina Virtual Bytecode hasta 5.72x más rápida; usa --engine ast para el intérprete tradicional). Admite --time (ms), --time full y --lenient.',
+      'Ejecuta el programa sobre el motor nativo en Rust (<1 ms de arranque). Por defecto usa --engine vm (Máquina Virtual Bytecode hasta 5.72x más rápida; usa --engine ast para el intérprete tradicional). Admite --eco (perfilador Green Software), --time (ms), --time full y --lenient.',
     example: 'yaguarete run sort.yaguarete --engine vm --time full',
+  },
+  {
+    cmd: 'yaguarete run <archivo.yaguarete> --eco',
+    badge: 'Green Software',
+    description:
+      'Perfilador educativo con semáforo ecológico (🟢 Óptimo / 🟡 Moderado / 🟠 Intensivo), conteo real de opcodes de la VM, memoria pico de pila, E/S de disco, estimación de energía (mJ), huella de carbono SCI (µg CO₂eq vía YAGUARETE_GRID_INTENSITY) y Eco-Tips.',
+    example: 'yaguarete run algoritmo.yaguarete --eco',
   },
   {
     cmd: 'yaguarete repl',
     badge: 'Consola Interactiva',
     description:
-      'Inicia el entorno interactivo línea a línea (también al ejecutar "yaguarete" sin argumentos). Incluye balanceo de bloques multilínea y metacomandos :ayuda, :variables, :limpiar, :cancel y :salir.',
+      'Inicia el entorno interactivo línea a línea (también al ejecutar "yaguarete" sin argumentos). Incluye balanceo de bloques multilínea y metacomandos :ayuda, :variables, :eco, :limpiar, :cancel y :salir.',
     example: 'yaguarete repl',
   },
   {
@@ -707,7 +714,7 @@ export const CLI_COMMANDS = [
     cmd: 'yaguarete update [--check | --silent]',
     badge: 'Auto-Actualizador',
     description:
-      'Consulta la API de GitHub Releases (caidevOficial/Yaguarete_Lang) y descarga e instala automáticamente la última versión disponible al estilo pip.',
+      'Consulta la API de GitHub Releases con caché de 12 h y peticiones condicionales HTTP ETag / 304 (cero conexiones si ya estás al día; desactivable con YAGUARETE_ECO_OFFLINE=1).',
     example: 'yaguarete update --check',
   },
   {
@@ -1053,6 +1060,32 @@ FIN`,
 
 export const RELEASES_HISTORY: ReleaseEntry[] = [
   {
+    version: '0.3.0',
+    date: '2026-12-02',
+    title: 'Green Software, Modo Educativo --eco y Optimizaciones de Memoria, Red y Editor',
+    tag: 'Oficial',
+    highlights: [
+      {
+        section: '🌱 Green Software y Modo Educativo (--eco / :eco)',
+        items: [
+          'Nuevo perfilador educativo --eco en CLI (yaguarete run <archivo> --eco): semáforo ecológico (🟢 Óptimo <50k, 🟡 Moderado <1M, 🟠 Intensivo ≥1M), conteo real de opcodes de la VM, memoria pico de pila, operaciones de disco, estimación de energía (mJ), huella de carbono (µg CO₂eq según metodología SCI de la Green Software Foundation, configurable con YAGUARETE_GRID_INTENSITY) y Eco-Tips automáticos.',
+          'Comando :eco en yaguarete repl para activar o desactivar métricas de tiempo, energía estimada y variables activas tras cada evaluación.',
+          'Modo Sin Conexión (YAGUARETE_ECO_OFFLINE=1) para aulas sin internet o ahorro de batería, soporte NO_COLOR=1 y nueva guía oficial docs/GREEN_SOFTWARE.md.',
+        ],
+      },
+      {
+        section: '⚡ Optimizaciones de Motor, Archivos O(1), Red y VS Code',
+        items: [
+          'Streaming O(1) con BufReader y escritura amortizada con BufWriter en ArchivoHandle (evita cargar archivos completos en RAM).',
+          'VM Bytecode optimizada: eliminación del clonado de Rc<Chunk> por instrucción en el bucle principal, migración de StructInstance a FxHashMap y nuevo camino rápido run_file_vm_fast.',
+          'Actualizador con caché de 12 horas y HTTP ETag / 304 (0 conexiones HTTPS/TLS si ya estás al día) en Rust y Python.',
+          'Extensión VS Code v0.3.0 (0.14 MB): invocación directa sin cmd.exe (shell: false), cancelación de lsp-check obsoletos, ícono yaguarete-file.svg reducido 99% (886 KB → 8.4 KB) y compresión PNG sin pérdida (~1.04 MB ahorrados).',
+          'Green CI/CD en GitHub Actions (ci.yml ligero + release.yml exclusivo para tags v*) con ~82% de ahorro estimado en minutos de VM y 379 / 379 pruebas aprobadas.',
+        ],
+      },
+    ],
+  },
+  {
     version: '0.2.1',
     date: '2026-11-13',
     title: 'Inicialización en NULO por Defecto para Atributos de Estructuras e Instaladores Multiplataforma',
@@ -1341,12 +1374,32 @@ export const SEARCHABLE_DOCS: DocSearchResult[] = [
     anchor: 'cli-comandos',
   },
   {
+    id: 'cli-eco-profiler',
+    title: 'Perfilador Educativo Green Software (--eco y :eco)',
+    category: 'CLI y Motor Rust',
+    summary:
+      'Semáforo ecológico (Óptimo/Moderado/Intensivo), conteo de opcodes VM, memoria pico, energía estimada (mJ), huella de carbono SCI (µg CO₂eq) y Eco-Tips en CLI y REPL.',
+    syntax: 'yaguarete run algoritmo.yaguarete --eco',
+    route: '/documentacion',
+    anchor: 'green-software-eco',
+  },
+  {
+    id: 'env-eco-vars',
+    title: 'Variables de Entorno ECO (YAGUARETE_ECO_OFFLINE, GRID_INTENSITY)',
+    category: 'CLI y Motor Rust',
+    summary:
+      'Configura modo sin red para aulas (YAGUARETE_ECO_OFFLINE=1), intensidad de carbono de la red eléctrica (YAGUARETE_GRID_INTENSITY) y salida sin colores (NO_COLOR=1).',
+    syntax: 'YAGUARETE_ECO_OFFLINE=1 yaguarete run programa.yaguarete --eco',
+    route: '/documentacion',
+    anchor: 'green-software-eco',
+  },
+  {
     id: 'vscode-dap',
     title: 'Depurador Interactivo DAP y Extensión VS Code',
     category: 'VS Code & DAP',
     summary:
-      'Soporte nativo de puntos de interrupción (Breakpoints), Step Over/Into/Out, SignatureHelp de built-ins, inspección de estructuras y diagnóstico lsp-check en <0.2 ms.',
-    syntax: 'code --install-extension yaguarete-language-support-0.2.1.vsix --force',
+      'Soporte nativo de puntos de interrupción (Breakpoints), Step Over/Into/Out, SignatureHelp de built-ins, ejecución LSP directa sin cmd.exe, ícono SVG 99% más liviano y diagnóstico en <0.2 ms.',
+    syntax: 'code --install-extension yaguarete-language-support-0.3.0.vsix --force',
     route: '/vscode',
   },
 ];

@@ -6,11 +6,26 @@ export interface VariableEntry {
   value: any;
 }
 
+export interface EcoReport {
+  level: 'optimo' | 'moderado' | 'intensivo';
+  semaforoLabel: string;
+  stepsExecuted: number;
+  peakScopeVars: number;
+  allocationsEst: number;
+  fileReads: number;
+  fileWrites: number;
+  energyMj: number;
+  carbonUg: number;
+  gridIntensity: number;
+  ecoTips: string[];
+}
+
 export interface ExecutionResult {
   output: string[];
   error?: string;
   timeMs: number;
   variables: VariableEntry[];
+  eco: EcoReport;
 }
 
 interface StructDef {
@@ -44,8 +59,8 @@ const VIRTUAL_FILES: Record<string, string[]> = {
     'ID:103 | Julieta Rossi | Ing. de Datos | $640000.00',
   ],
   'datos.txt': [
-    'Línea 1: Configuración inicial YAGUARETÉ v0.2.1',
-    'Línea 2: Máquina Virtual Bytecode Rust activada (<1 ms)',
+    'Línea 1: Configuración inicial YAGUARETÉ v0.3.0',
+    'Línea 2: Máquina Virtual Bytecode + Streaming O(1) activados (<1 ms)',
     'Línea 3: Fin de registro de prueba',
   ],
 };
@@ -211,6 +226,70 @@ export function runYaguareteCode(
   const funcs = persistentState?.funcs ?? new Map<string, FuncDef>();
   const globalVars = persistentState?.vars ?? new Map<string, VariableEntry>();
   let lastExprValue: any = undefined;
+  let stepsExecuted = 0;
+  let peakScopeVars = globalVars.size;
+  let allocationsEst = 0;
+  let fileReads = 0;
+  let fileWrites = 0;
+  const gridIntensity = 475.0;
+
+  const buildEcoReport = (timeMs: number): EcoReport => {
+    const elapsedSecs = timeMs / 1000;
+    const algoFloorMj =
+      stepsExecuted * 0.00025 + allocationsEst * 0.0005 + (fileReads + fileWrites) * 0.025;
+    const energyMj =
+      elapsedSecs < 0.0001
+        ? Math.max(algoFloorMj, 0.0001)
+        : Math.max(elapsedSecs * 15_000.0, algoFloorMj);
+    const energyJoules = energyMj / 1_000.0;
+    const carbonUg = (energyJoules / 3_600_000.0) * gridIntensity * 1_000_000.0;
+
+    let level: EcoReport['level'] = 'moderado';
+    let semaforoLabel = '🟡 MODERADO (Huella media)';
+    if (stepsExecuted >= 1_000_000) {
+      level = 'intensivo';
+      semaforoLabel = '🟠 INTENSIVO (Alta demanda de cómputo)';
+    } else if (stepsExecuted < 50_000 && allocationsEst < 5_000) {
+      level = 'optimo';
+      semaforoLabel = '🟢 ÓPTIMO (Baja huella)';
+    }
+
+    const ecoTips: string[] = [];
+    if (stepsExecuted >= 1_000_000) {
+      ecoTips.push(
+        'Revisa si hay bucles anidados O(N²) reemplazables por algoritmos O(N log N) o búsqueda binaria.'
+      );
+    }
+    if (allocationsEst > 10_000) {
+      ecoTips.push(
+        'Reutiliza vectores/estructuras existentes en lugar de recrearlos o concatenar dentro de bucles.'
+      );
+    }
+    if (stepsExecuted < 50_000) {
+      ecoTips.push(
+        '¡Excelente trabajo! Algoritmo liviano y eficiente con muy baja huella computacional.'
+      );
+    }
+    if (ecoTips.length === 0) {
+      ecoTips.push(
+        'Consumo equilibrado. Considera cortes tempranos en recorridos si procesas volúmenes mayores.'
+      );
+    }
+
+    return {
+      level,
+      semaforoLabel,
+      stepsExecuted,
+      peakScopeVars,
+      allocationsEst,
+      fileReads,
+      fileWrites,
+      energyMj,
+      carbonUg,
+      gridIntensity,
+      ecoTips,
+    };
+  };
 
   // Strip multiline comments /* ... */ and """ ... """
   const cleanedSource = source
@@ -308,15 +387,17 @@ export function runYaguareteCode(
   function instantiateStruct(sName: string): any {
     const def = structs.get(sName);
     if (!def) return null;
+    allocationsEst++;
     const obj: any = { __structName: sName };
     for (const f of def.fields) {
-      // En v0.2.1 todos los atributos de ESTRUCTURA se inicializan en NULO por defecto
+      // En v0.2.1+ todos los atributos de ESTRUCTURA se inicializan en NULO por defecto
       obj[f.name] = null;
     }
     return obj;
   }
 
   function evalExpr(exprStr: string, scope: Map<string, VariableEntry>): any {
+    stepsExecuted++;
     const s = exprStr.trim();
     if (!s) return undefined;
     if (/^(VERDADERO)$/i.test(s)) return true;
@@ -325,6 +406,7 @@ export function runYaguareteCode(
 
     // Array literal
     if (s.startsWith('[') && s.endsWith(']')) {
+      allocationsEst++;
       const inner = s.slice(1, -1).trim();
       if (!inner) return [];
       const items = splitTopLevel(inner, ',');
@@ -495,6 +577,7 @@ export function runYaguareteCode(
         const targetName = fnName.slice(0, -'.LEER_LINEA'.length);
         const fObj = resolvePathValue(targetName, scope);
         if (fObj && fObj.__file) {
+          fileReads++;
           const lineVal = fObj.lines[fObj.cursor] ?? '';
           fObj.cursor++;
           return lineVal;
@@ -537,6 +620,7 @@ export function runYaguareteCode(
         if (sep.length === 0) {
           throw new Error('PseudoRuntimeError: El separador no puede estar vacío.');
         }
+        allocationsEst++;
         return text.split(sep);
       }
 
@@ -655,6 +739,7 @@ export function runYaguareteCode(
       }
 
       if (upperFn === 'ABRIR_ARCHIVO') {
+        allocationsEst++;
         const path = String(argsList[0]);
         const mode = String(argsList[1] || 'lectura').toLowerCase();
         const linesData = VIRTUAL_FILES[path] ? [...VIRTUAL_FILES[path]] : [];
@@ -828,6 +913,8 @@ export function runYaguareteCode(
       if (++loopGuard > 150000) {
         throw new Error('Límite de iteraciones excedido en el entorno del navegador.');
       }
+      stepsExecuted++;
+      if (scope.size > peakScopeVars) peakScopeVars = scope.size;
 
       const stmt = stmts[idx].trim();
       if (!stmt) {
@@ -858,6 +945,7 @@ export function runYaguareteCode(
         const fObj = resolvePathValue(writeLineMatch[1], scope);
         const text = formatYaguareteValue(evalExpr(writeLineMatch[2], scope));
         if (fObj && fObj.__file) {
+          fileWrites++;
           fObj.lines.push(text);
           VIRTUAL_FILES[fObj.path] = fObj.lines;
           output.push(`[ARCHIVO ${fObj.path}] << ${text}`);
@@ -1055,11 +1143,13 @@ export function runYaguareteCode(
         } else if (suffixDims) {
           const dimMatches = [...suffixDims.matchAll(/\[([^\]]*)\]/g)];
           if (dimMatches.length === 1 && dimMatches[0][1]) {
+            allocationsEst++;
             const len = Math.trunc(Number(evalExpr(dimMatches[0][1], scope)));
             initVal = Array.from({ length: len }, () =>
               structs.has(baseType) ? instantiateStruct(baseType) : 0
             );
           } else if (dimMatches.length === 2) {
+            allocationsEst++;
             const rows = Math.trunc(Number(evalExpr(dimMatches[0][1], scope)));
             const cols = Math.trunc(Number(evalExpr(dimMatches[1][1], scope)));
             fullType = baseType + '[][]';
@@ -1105,6 +1195,7 @@ export function runYaguareteCode(
       timeMs,
       variables: Array.from(globalVars.values()),
       lastExprValue,
+      eco: buildEcoReport(timeMs),
     };
   } catch (err: any) {
     const timeMs = Math.max(0.12, Number((performance.now() - startTime).toFixed(2)));
@@ -1113,6 +1204,7 @@ export function runYaguareteCode(
       error: err?.message || String(err),
       timeMs,
       variables: Array.from(globalVars.values()),
+      eco: buildEcoReport(timeMs),
     };
   }
 }

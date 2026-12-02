@@ -11,6 +11,7 @@ import {
   Clock,
   AlertTriangle,
   Database,
+  Leaf,
 } from 'lucide-react';
 import { HERO_SLIDES, CODE_RECIPES, YAGUARETE_VERSION } from '../data/yaguareteData';
 import {
@@ -18,6 +19,7 @@ import {
   formatYaguareteValue,
   formatReplVariablesTable,
   VariableEntry,
+  EcoReport,
 } from '../utils/yaguareteInterpreter';
 import { YaguareteEditor } from './YaguareteEditor';
 import { highlightYaguareteLine } from '../utils/syntaxHighlighter';
@@ -39,9 +41,12 @@ export const InteractivePlayground: React.FC<InteractivePlaygroundProps> = ({
   const [errorMsg, setErrorMsg] = useState<string | undefined>(undefined);
   const [execTimeMs, setExecTimeMs] = useState<number | null>(null);
   const [variables, setVariables] = useState<VariableEntry[]>([]);
+  const [ecoMode, setEcoMode] = useState<boolean>(false);
+  const [ecoReport, setEcoReport] = useState<EcoReport | null>(null);
   const [copied, setCopied] = useState(false);
 
   // REPL State
+  const [replEcoMode, setReplEcoMode] = useState<boolean>(false);
   const [replHistory, setReplHistory] = useState<
     { type: 'input' | 'output' | 'error' | 'meta'; text: string }[]
   >([
@@ -55,7 +60,7 @@ export const InteractivePlayground: React.FC<InteractivePlaygroundProps> = ({
     },
     {
       type: 'meta',
-      text: 'Comandos especiales: :ayuda, :variables, :limpiar, :cancel, :salir',
+      text: 'Comandos especiales: :ayuda, :variables, :limpiar, :eco, :cancel, :salir',
     },
   ]);
   const [replInput, setReplInput] = useState('');
@@ -81,15 +86,17 @@ export const InteractivePlayground: React.FC<InteractivePlaygroundProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialCode]);
 
-  const handleRunCode = (sourceToRun: string = code) => {
+  const handleRunCode = (sourceToRun: string = code, forceEco?: boolean) => {
+    const useEco = forceEco ?? ecoMode;
     const res = runYaguareteCode(sourceToRun);
     setOutputLines([
-      '[RUN] Ejecutando archivo: playground.yaguarete (lenient=False) ...',
+      `[RUN] Ejecutando archivo: playground.yaguarete (${useEco ? 'vm --eco' : 'lenient=False'}) ...`,
       ...res.output,
     ]);
     setErrorMsg(res.error);
     setExecTimeMs(res.timeMs);
     setVariables(res.variables);
+    setEcoReport(res.eco);
   };
 
   const handleStaticCheck = () => {
@@ -154,6 +161,7 @@ export const InteractivePlayground: React.FC<InteractivePlaygroundProps> = ({
               '  :ayuda / :help       Muestra esta guía rápida',
               '  :variables / :vars   Despliega la tabla ASCII de variables en memoria',
               '  :limpiar / :clear    Reinicia la memoria y pantalla de la sesión',
+              '  :eco                 Activa/desactiva métricas de tiempo y energía (SCI)',
               '  :cancel / :c         Cancela la edición de un bloque multilínea',
               '  :salir / :exit       Finaliza la sesión interactiva',
             ].join('\n'),
@@ -182,6 +190,21 @@ export const InteractivePlayground: React.FC<InteractivePlaygroundProps> = ({
         return;
       }
 
+      if (trimmed === ':eco') {
+        const nextEco = !replEcoMode;
+        setReplEcoMode(nextEco);
+        setReplHistory([
+          ...nextHistory,
+          {
+            type: 'meta',
+            text: nextEco
+              ? '[ECO] Modo Eco ACTIVADO: verás tiempo y energía estimada tras cada evaluación.'
+              : '[ECO] Modo Eco DESACTIVADO.',
+          },
+        ]);
+        return;
+      }
+
       if (trimmed === ':salir' || trimmed === ':exit' || trimmed === ':quit') {
         setReplHistory([...nextHistory, { type: 'meta', text: '¡Hasta luego!' }]);
         return;
@@ -205,11 +228,19 @@ export const InteractivePlayground: React.FC<InteractivePlaygroundProps> = ({
     }
     if (res.error) {
       additions.push({ type: 'error', text: res.error });
-    } else if (res.lastExprValue !== undefined && res.output.length === 0) {
-      additions.push({
-        type: 'output',
-        text: `=> ${formatYaguareteValue(res.lastExprValue)}`,
-      });
+    } else {
+      if (res.lastExprValue !== undefined && res.output.length === 0) {
+        additions.push({
+          type: 'output',
+          text: `=> ${formatYaguareteValue(res.lastExprValue)}`,
+        });
+      }
+      if (replEcoMode) {
+        additions.push({
+          type: 'meta',
+          text: `[ECO] ${res.timeMs.toFixed(3)} ms | ~${res.eco.energyMj.toFixed(2)} mJ | ~${res.eco.carbonUg.toFixed(4)} µg CO2eq | variables activas: ${replStateRef.current.vars.size}`,
+        });
+      }
     }
 
     setReplHistory([...nextHistory, ...additions]);
@@ -335,11 +366,30 @@ export const InteractivePlayground: React.FC<InteractivePlaygroundProps> = ({
 
             <button
               type="button"
+              aria-pressed={ecoMode}
+              onClick={() => {
+                const next = !ecoMode;
+                setEcoMode(next);
+                handleRunCode(code, next);
+              }}
+              className={`px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                ecoMode
+                  ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300'
+                  : 'bg-slate-800 hover:bg-slate-700 border-emerald-500/30 text-emerald-300/80'
+              }`}
+              title="Activar/desactivar perfilador educativo Green Software (--eco)"
+            >
+              <Leaf className="w-3.5 h-3.5 text-emerald-400" />
+              --eco
+            </button>
+
+            <button
+              type="button"
               onClick={() => handleRunCode(code)}
               className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-xs font-bold text-white flex items-center gap-1.5 shadow-md shadow-blue-600/30 cursor-pointer"
             >
               <Play className="w-3.5 h-3.5 fill-white" />
-              Ejecutar (--time)
+              Ejecutar ({ecoMode ? '--eco' : '--time'})
             </button>
           </div>
         ) : (
@@ -358,6 +408,31 @@ export const InteractivePlayground: React.FC<InteractivePlaygroundProps> = ({
             >
               <Sparkles className="w-3.5 h-3.5" />
               Demo Sesión REPL
+            </button>
+            <button
+              type="button"
+              aria-pressed={replEcoMode}
+              onClick={() => {
+                const next = !replEcoMode;
+                setReplEcoMode(next);
+                setReplHistory((prev) => [
+                  ...prev,
+                  {
+                    type: 'meta',
+                    text: next
+                      ? '[ECO] Modo Eco ACTIVADO: verás tiempo y energía estimada tras cada evaluación.'
+                      : '[ECO] Modo Eco DESACTIVADO.',
+                  },
+                ]);
+              }}
+              className={`px-2.5 py-1 rounded-lg border text-xs flex items-center gap-1 cursor-pointer ${
+                replEcoMode
+                  ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300'
+                  : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-emerald-300/80'
+              }`}
+            >
+              <Leaf className="w-3.5 h-3.5" />
+              :eco
             </button>
             <button
               type="button"
@@ -435,6 +510,29 @@ export const InteractivePlayground: React.FC<InteractivePlaygroundProps> = ({
                 </div>
               )}
             </div>
+
+            {ecoMode && ecoReport && (
+              <div className="mx-3 mb-3 p-3 rounded-xl bg-emerald-950/35 border border-emerald-500/40 text-xs space-y-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-500/25 pb-1.5">
+                  <span className="font-bold text-emerald-300 flex items-center gap-1.5">
+                    <Leaf className="w-3.5 h-3.5" />
+                    REPORTE EDUCATIVO GREEN SOFTWARE (--eco)
+                  </span>
+                  <span className="font-semibold text-white">{ecoReport.semaforoLabel}</span>
+                </div>
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1 font-mono text-[11px] text-slate-300">
+                  <span>Pasos eval.: <strong className="text-white">{ecoReport.stepsExecuted}</strong></span>
+                  <span>Reservas est.: <strong className="text-white">{ecoReport.allocationsEst}</strong></span>
+                  <span>Energía SCI: <strong className="text-emerald-300">~{ecoReport.energyMj.toFixed(3)} mJ</strong></span>
+                  <span>Carbono: <strong className="text-emerald-300">~{ecoReport.carbonUg.toFixed(4)} µg CO₂eq</strong></span>
+                  <span>Disco (L/E): <strong className="text-white">{ecoReport.fileReads}/{ecoReport.fileWrites}</strong></span>
+                  <span>Red: <strong className="text-slate-200">{ecoReport.gridIntensity} gCO₂/kWh</strong></span>
+                </div>
+                <div className="text-[11px] text-amber-300 pt-1 border-t border-emerald-500/20">
+                  💡 {ecoReport.ecoTips[0]}
+                </div>
+              </div>
+            )}
 
             {/* Live Variable Table Inspector */}
             <div className="border-t border-slate-800/90 bg-slate-950/70 p-3">

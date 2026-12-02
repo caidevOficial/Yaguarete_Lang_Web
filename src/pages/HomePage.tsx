@@ -126,12 +126,11 @@ export const HomePage: React.FC = () => {
               <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/15 text-emerald-400">
                 <Cpu className="h-5 w-5" />
               </div>
-              <h3 className="font-display text-lg font-bold">Bytecode VM &amp; Rust</h3>
+              <h3 className="font-display text-lg font-bold">Bytecode VM &amp; Modo ECO</h3>
               <p className="text-sm leading-relaxed text-(--text-secondary)">
                 Máquina Virtual Bytecode (<code className="inline-code">--engine vm</code>) hasta{' '}
-                <code className="inline-code">5,72x</code> más veloz, arranque en{' '}
-                <code className="inline-code">&lt;1 ms</code>, diagnóstico LSP en{' '}
-                <code className="inline-code">&lt;0.2 ms</code> y depurador DAP.
+                <code className="inline-code">5,72x</code> más veloz, perfilador Green Software{' '}
+                <code className="inline-code">--eco</code>, LSP en <code className="inline-code">&lt;0.2 ms</code> y depurador DAP.
               </p>
             </div>
             <Link
@@ -209,9 +208,10 @@ export const HomePage: React.FC = () => {
 
               <p className="text-sm leading-relaxed text-slate-300">
                 El núcleo <code className="text-sky-300">yaguarete_core</code> compila a bytecode en
-                una Máquina Virtual basada en pila (<code className="text-sky-300">--engine vm</code>),
+                una Máquina Virtual optimizada (<code className="text-sky-300">--engine vm</code>),
                 reduciendo un <strong className="text-white">82,5%</strong> el tiempo en algoritmos
-                intensivos con paridad total AST/VM en <code className="text-sky-300">NULO</code>.
+                intensivos, con streaming <code className="text-sky-300">O(1)</code> en archivos y
+                perfilador educativo <code className="text-emerald-300">--eco</code>.
               </p>
 
               {/* Visual Benchmark Comparison Bar */}
@@ -274,7 +274,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             <div className="relative z-10 mt-6 flex items-center justify-between border-t border-slate-800 pt-4 text-xs text-slate-400">
-              <span>366 tests (271 Rust + 95 Python)</span>
+              <span>379 / 379 tests aprobados (Rust + Python)</span>
               <Link
                 to="/novedades"
                 className="group inline-flex items-center gap-1 font-semibold text-cyan-400 hover:text-cyan-300"

@@ -30,6 +30,7 @@ export const DocsPage: React.FC = () => {
     { id: 'funciones-procedimientos', label: 'Funciones y Procedimientos' },
     { id: 'estructuras-control', label: 'Estructuras de Control' },
     { id: 'funciones-incorporadas', label: 'Built-ins, PI y Archivos' },
+    { id: 'green-software-eco', label: 'Green Software (--eco)' },
     { id: 'cli-comandos', label: 'Interfaz CLI y Bytecode VM' },
   ];
 
@@ -390,11 +391,99 @@ FIN`}
             </div>
           </section>
 
-          {/* 8. CLI Commands */}
+          {/* 8. Green Software & Modo Educativo --eco */}
+          <section id="green-software-eco" className="scroll-mt-28 space-y-5">
+            <h2 className="font-display text-2xl font-bold flex items-center gap-2">
+              <CheckCircle2 className="w-6 h-6 text-emerald-400" />
+              7. Green Software y Modo Educativo (<code className="inline-code">--eco</code> / <code className="inline-code">:eco</code>)
+            </h2>
+            <p className="text-sm text-(--text-secondary) leading-relaxed">
+              Desde <strong>v0.3.0</strong>, YAGUARETÉ incorpora un perfilador didáctico alineado a la metodología <strong>SCI (Software Carbon Intensity)</strong> de la <em>Green Software Foundation</em> para que estudiantes y docentes observen el costo computacional y energético de sus algoritmos, además de streaming <code className="inline-code">O(1)</code> con <code className="inline-code">BufReader</code>/<code className="inline-code">BufWriter</code> en <code className="inline-code">ARCHIVO</code>.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+              <div className="cyber-card rounded-xl p-4 border-t-4 border-t-emerald-500 space-y-1">
+                <div className="font-bold text-emerald-400">🟢 Óptimo</div>
+                <div className="text-xs text-(--text-secondary)">
+                  Menos de <code className="inline-code">50.000</code> instrucciones VM y menos de <code className="inline-code">5.000</code> reservas dinámicas.
+                </div>
+              </div>
+              <div className="cyber-card rounded-xl p-4 border-t-4 border-t-amber-400 space-y-1">
+                <div className="font-bold text-amber-400">🟡 Moderado</div>
+                <div className="text-xs text-(--text-secondary)">
+                  Entre <code className="inline-code">50.000</code> y <code className="inline-code">999.999</code> instrucciones VM o carga media de memoria.
+                </div>
+              </div>
+              <div className="cyber-card rounded-xl p-4 border-t-4 border-t-orange-500 space-y-1">
+                <div className="font-bold text-orange-400">🟠 Intensivo</div>
+                <div className="text-xs text-(--text-secondary)">
+                  <code className="inline-code">≥ 1.000.000</code> instrucciones VM; sugiere revisar complejidad <code className="inline-code">O(N²)</code>.
+                </div>
+              </div>
+            </div>
+
+            <YaguareteCodeBlock
+              showLineNumbers={false}
+              code={`# Ejecutar perfilador educativo en CLI (usa siempre la Bytecode VM)
+yaguarete run sort.yaguarete --eco
+
+# En consola interactiva REPL, activar/desactivar métricas por evaluación:
+yaguarete> :eco`}
+            />
+
+            <div
+              tabIndex={0}
+              role="region"
+              aria-labelledby="eco-env-caption"
+              className="table-wrapper"
+            >
+              <table
+                style={
+                  {
+                    '--label-2': '"Efecto"',
+                    '--label-3': '"Ejemplo"',
+                  } as React.CSSProperties
+                }
+              >
+                <caption id="eco-env-caption">Variables de Entorno Green Software (v0.3.0)</caption>
+                <thead>
+                  <tr>
+                    <th>Variable</th>
+                    <th>Efecto</th>
+                    <th>Ejemplo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th><code className="inline-code">YAGUARETE_ECO_OFFLINE=1</code></th>
+                    <td>Desactiva consultas de red/actualizaciones para aulas sin internet o ahorro de batería.</td>
+                    <td className="font-mono text-xs">YAGUARETE_ECO_OFFLINE=1 yaguarete run app.yaguarete</td>
+                  </tr>
+                  <tr>
+                    <th><code className="inline-code">YAGUARETE_GRID_INTENSITY</code></th>
+                    <td>Define la intensidad de carbono de la red en gCO₂/kWh (por defecto <code className="inline-code">475.0</code>).</td>
+                    <td className="font-mono text-xs">YAGUARETE_GRID_INTENSITY=120 yaguarete run app.yaguarete --eco</td>
+                  </tr>
+                  <tr>
+                    <th><code className="inline-code">YAGUARETE_NO_UPDATE_CHECK=1</code></th>
+                    <td>Omite el aviso de nuevas versiones en segundo plano.</td>
+                    <td className="font-mono text-xs">YAGUARETE_NO_UPDATE_CHECK=1</td>
+                  </tr>
+                  <tr>
+                    <th><code className="inline-code">NO_COLOR=1</code></th>
+                    <td>Emite reportes <code className="inline-code">--eco</code> y banners sin secuencias de color ANSI.</td>
+                    <td className="font-mono text-xs">NO_COLOR=1 yaguarete run app.yaguarete --eco</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* 9. CLI Commands */}
           <section id="cli-comandos" className="scroll-mt-28 space-y-5">
             <h2 className="font-display text-2xl font-bold flex items-center gap-2">
               <Terminal className="w-6 h-6 text-emerald-400" />
-              7. Interfaz CLI, Bytecode VM (--engine) y Diagnóstico LSP
+              8. Interfaz CLI, Bytecode VM (--engine) y Diagnóstico LSP
             </h2>
             <div className="grid grid-cols-1 gap-4">
               {CLI_COMMANDS.map((c, idx) => (

@@ -26,21 +26,21 @@ export const VSCodePage: React.FC = () => {
   const features = [
     {
       icon: Palette,
-      title: 'Tema de Iconos "Jaguar Gamer" & Gramática TextMate v0.2.1',
+      title: 'Tema de Iconos "Jaguar Gamer" & Gramática TextMate v0.3.0',
       description:
-        'Iconos dedicados azul eléctrico para módulos .yaguarete, scopes dedicados para cadenas, conversión, matemáticas (MIN, MAX, REDONDEAR) y constante PI, además de verde menta/turquesa para tipos ESTRUCTURA sin colisiones con built-ins.',
+        'Ícono SVG optimizado en 99% (886 KB → 8.4 KB), paquete VSIX de solo 0.14 MB, scopes dedicados para cadenas, conversión, matemáticas y PI, además de verde menta/turquesa para tipos ESTRUCTURA.',
     },
     {
       icon: Sparkles,
       title: 'IntelliSense Prioritario Multi-Módulo y SignatureHelp Completo',
       description:
-        'Autocompletado instantáneo y hover para todas las funciones v0.2.x (LEER(mensaje), DIVIDIR_CADENA, A_ENTERO, PI, etc.) con ordenamiento prioritario (sortText = 0_) y ayuda de firma en tiempo real para todas las built-ins al escribir ( o ,.',
+        'Autocompletado instantáneo y hover para todas las built-ins (LEER(mensaje), DIVIDIR_CADENA, A_ENTERO, PI, etc.) con ordenamiento prioritario (sortText = 0_) y ayuda de firma en tiempo real.',
     },
     {
       icon: Zap,
-      title: 'Diagnósticos LSP Sub-milisegundo (<0.2 ms)',
+      title: 'Diagnósticos LSP Directos (<0.2 ms) sin cmd.exe',
       description:
-        'Conecta directamente con el motor nativo en Rust (yaguarete lsp-check --json --stdin) para validar sintaxis y tipos estáticos al escribir sin tocar el disco.',
+        'Cachea el ejecutable resuelto, invoca yaguarete lsp-check directamente (shell: false) y cancela chequeos obsoletos para validar sintaxis y tipos al instante con menor consumo de CPU y batería.',
     },
     {
       icon: Bug,
