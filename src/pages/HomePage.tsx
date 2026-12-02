@@ -23,6 +23,7 @@ import {
 import { InteractivePlayground } from '../components/InteractivePlayground';
 import { HeroSection } from '../components/HeroSection';
 import { SpotlightCard } from '../components/SpotlightCard';
+import { VideoShowcase } from '../components/VideoShowcase';
 import { ArchitecturePipeline } from '../components/ArchitecturePipeline';
 
 export const HomePage: React.FC = () => {
@@ -144,7 +145,10 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. PULSING ARCHITECTURE PIPELINE DIAGRAM */}
+      {/* 3. CENTRAL PROMO VIDEO SHOWCASE */}
+      <VideoShowcase />
+
+      {/* 4. PULSING ARCHITECTURE PIPELINE DIAGRAM */}
       <ArchitecturePipeline />
 
       {/* 4. FRAMED INTERACTIVE PLAYGROUND & REPL STAGE */}
